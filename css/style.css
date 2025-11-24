@@ -1,0 +1,246 @@
+/* --------------------------------------------------
+    GLOBAL VARIABLES
+-------------------------------------------------- */
+:root {
+    --primary: #0077ff;
+    --primary-dark: #005ad1;
+    --heading: #0b2a43;
+    --text: #333;
+    --muted: #777;
+    --bg-light: #f8f9fb;
+    --card-bg: #ffffff;
+    --radius: 10px;
+
+    --heading-line: 1.15;
+    --heading-weight-strong: 700;
+    --heading-weight-medium: 600;
+}
+
+/* --------------------------------------------------
+    RESET
+-------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    background: var(--bg-light);
+    color: var(--text);
+    line-height: 1.6;
+
+    /* ensures footer stays bottom on short pages */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --------------------------------------------------
+    HEADER
+-------------------------------------------------- */
+header {
+    background: var(--card-bg);
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #e2e2e2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    letter-spacing: -0.5px;
+}
+
+nav a {
+    margin-left: 1.5rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* --------------------------------------------------
+    HEADING SYSTEM
+-------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--heading);
+    margin: 0 0 .5rem;
+    line-height: var(--heading-line);
+    font-family: inherit;
+    letter-spacing: -0.2px;
+}
+
+h1 { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: var(--heading-weight-strong); }
+h2 { font-size: clamp(1.25rem, 3vw, 1.75rem); font-weight: var(--heading-weight-strong); }
+h3 { font-size: clamp(1.05rem, 2.2vw, 1.25rem); font-weight: var(--heading-weight-medium); }
+h4, h5, h6 { font-size: 1rem; font-weight: 600; color: var(--muted); }
+
+/* Underline accent for main section titles */
+h2.page-title::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 3px;
+    margin-top: .5rem;
+}
+
+/* --------------------------------------------------
+    HERO SECTION
+-------------------------------------------------- */
+.hero {
+    padding: 3rem 2rem;
+    text-align: center;
+    background: white;
+    border-radius: var(--radius);
+    width: 90%;
+    max-width: 900px;
+    margin: 2rem auto;
+}
+
+.hero p {
+    color: var(--muted);
+    margin-bottom: 1rem;
+}
+
+/* --------------------------------------------------
+    BUTTONS
+-------------------------------------------------- */
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    padding: 0.6rem 1.2rem;
+    color: #fff;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+}
+
+/* --------------------------------------------------
+    PRODUCT GRID
+-------------------------------------------------- */
+.product-container {
+    width: 95%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.2rem;
+    padding: 2rem 0;
+}
+
+.product-card {
+    background: var(--card-bg);
+    padding: 1rem;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: var(--radius);
+    margin-bottom: .5rem;
+}
+
+/* --------------------------------------------------
+    CART PAGE
+-------------------------------------------------- */
+#cart-items {
+    width: 90%;
+    margin: 1.5rem auto;
+    background: var(--card-bg);
+    padding: 1rem;
+    border-radius: var(--radius);
+}
+
+#cart-items div {
+    padding: 0.7rem 0;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #e2e2e2;
+}
+
+#total {
+    width: 90%;
+    margin: auto;
+    margin-top: 1rem;
+    font-weight: 700;
+}
+
+/* --------------------------------------------------
+    PRODUCT DETAILS PAGE
+-------------------------------------------------- */
+.details-container {
+    width: 90%;
+    max-width: 900px;
+    margin: 2rem auto;
+    background: white;
+    padding: 2rem;
+    border-radius: var(--radius);
+    display: flex;
+    gap: 2rem;
+}
+
+.details-container img {
+    width: 300px;
+    border-radius: var(--radius);
+}
+
+.details-info .price {
+    font-size: 1.4rem;
+    color: var(--primary-dark);
+    font-weight: 700;
+    margin: 0.5rem 0 1rem;
+}
+
+/* --------------------------------------------------
+    RESPONSIVE
+-------------------------------------------------- */
+@media (max-width: 768px) {
+    .details-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .details-container img {
+        margin: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
+
+/* --------------------------------------------------
+    FOOTER
+-------------------------------------------------- */
+.footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: #0b2a43;
+    color: white;
+    margin-top: auto;   /* makes footer stick bottom */
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    font-size: 0.95rem;
+}
+
+.footer p {
+    margin: 4px 0;
+    opacity: 0.9;
+}
